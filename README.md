@@ -12,33 +12,31 @@ Laboratório prático desenvolvido em ambiente controlado para compreender o fun
 * **`descriptografar.py`**: Carrega a chave gerada (`chave.key`), valida a integridade e restaura os arquivos originais.
 * **`keylogger.py`**: Captura eventos de teclado em tempo real utilizando a biblioteca `pynput` e grava em `log.txt` até que a tecla `ESC` seja pressionada.
 * **`enviar_email.py`**: Lê o conteúdo de `log.txt` e realiza a exfiltração simulada via protocolo SMTP (`smtplib`) para um servidor receptor local (`aiosmtpd`).
-* **`.gitignore`**: Impede o versionamento acidental de artefatos sensíveis (`chave.key` e `log.txt`).
 
 ---
 
-## O Que Foi Feito no Laboratório
+## Cenários Executados no Laboratório
 
 ### 1. Simulação de Ransomware (Kali Linux)
-* Foi criado um diretório isolado (`arquivos_alvo/`) contendo um arquivo de texto fictício (`relatorio.txt`) para os testes.
-* Com o script `criptografar.py` e a biblioteca `cryptography` (`Fernet`), foi gerada uma chave simétrica (`chave.key`), o conteúdo do arquivo de teste foi criptografado e foi criada a mensagem de resgate simulada (`LEIA_ME_RESGATE.txt`).
-* Em seguida, foi executado o script `descriptografar.py`, que leu a chave simétrica gerada e restaurou o conteúdo original do arquivo sem perdas.
 
-### 2. Simulação de Keylogger e Exfiltração SMTP (Windows + Kali Linux)
-* No Kali Linux, foi iniciado um servidor SMTP local de depuração (`aiosmtpd`) na porta `1025` para atuar como receptor remoto simulado, sem tráfego externo pela internet.
-* No ambiente de teste Windows, foi executado o script `keylogger.py` (`pynput`), que capturou as teclas digitadas em um arquivo local (`log.txt`) até o pressionamento da tecla `ESC`.
-* Por fim, foi executado o script `enviar_email.py` (`smtplib`), que leu o `log.txt` e transmitiu os dados capturados para o servidor SMTP em escuta no Kali Linux.
+Foi criado um diretório isolado (`arquivos_alvo/`) contendo um arquivo de texto fictício (`relatorio.txt`) para os testes. Com o script `criptografar.py` (`Fernet`), foi gerada uma chave simétrica, o conteúdo do arquivo foi criptografado e foi criada a mensagem de resgate simulada (`LEIA_ME_RESGATE.txt`). Em seguida, o script `descriptografar.py` leu a chave e restaurou o arquivo original sem perdas.
+
+* **Resultado:** O arquivo foi bloqueado com cifra simétrica e restaurado integralmente após a execução da descriptografia.
+
+![Teste Ransomware](imagens/ramsomware.png)
 
 ---
 
-## Evidências dos Testes
+### 2. Simulação de Keylogger e Exfiltração SMTP (Windows + Kali Linux)
 
-### Simulação de Ransomware (Criptografia e Restauração)
-![Teste Ransomware](imagens/ramsomware.png)
+No Kali Linux, foi iniciado um servidor SMTP local de depuração (`aiosmtpd`) na porta `1025` para atuar como receptor remoto simulado. No ambiente Windows, o script `keylogger.py` (`pynput`) registrou as teclas digitadas em `log.txt` até o pressionamento da tecla `ESC`, e o script `enviar_email.py` (`smtplib`) transmitiu o log capturado para o servidor SMTP em escuta no Kali.
 
-### Captura de Teclas e Envio (Windows)
+* **Captura e envio no ambiente Windows (`keylogger.py` e `enviar_email.py`):**
+
 ![Teste Keylogger Windows](imagens/keylogger2.png)
 
-### Recepção do Log via Servidor SMTP Local (Kali Linux)
+* **Recepção do log no servidor SMTP local (`aiosmtpd` no Kali Linux):**
+
 ![Recepção SMTP Kali](imagens/keylogger1.png)
 
 ---
