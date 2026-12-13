@@ -23,7 +23,8 @@ Foi criado um diretório isolado (`arquivos_alvo/`) contendo um arquivo de texto
 
 * **Resultado:** O arquivo foi bloqueado com cifra simétrica e restaurado integralmente após a execução da descriptografia.
 
-![Teste Ransomware](imagens/ramsomware.png)
+### Simulação de Ransomware (Criptografia e Restauração)
+![Teste Ransomware](projeto-hydra/imagens/ramsomware.png)
 
 ---
 
@@ -31,14 +32,11 @@ Foi criado um diretório isolado (`arquivos_alvo/`) contendo um arquivo de texto
 
 No Kali Linux, foi iniciado um servidor SMTP local de depuração (`aiosmtpd`) na porta `1025` para atuar como receptor remoto simulado. No ambiente Windows, o script `keylogger.py` (`pynput`) registrou as teclas digitadas em `log.txt` até o pressionamento da tecla `ESC`, e o script `enviar_email.py` (`smtplib`) transmitiu o log capturado para o servidor SMTP em escuta no Kali.
 
-* **Captura e envio no ambiente Windows (`keylogger.py` e `enviar_email.py`):**
+### Captura de Teclas e Envio (Windows)
+![Teste Keylogger Windows](projeto-hydra/imagens/keylogger2.png)
 
-![Teste Keylogger Windows](imagens/keylogger2.png)
-
-* **Recepção do log no servidor SMTP local (`aiosmtpd` no Kali Linux):**
-
-![Recepção SMTP Kali](imagens/keylogger1.png)
-
+### Recepção do Log via Servidor SMTP Local (Kali Linux)
+![Recepção SMTP Kali](projeto-hydra/imagens/keylogger1.png)
 ---
 
 ## Medidas de Defesa e Mitigação
