@@ -1,0 +1,2 @@
+SEUS ARQUIVOS FORAM CRIPTOGRAFADOS! (Simulacao Educacional - Projeto Hydra)
+Use descriptografar.py com a chave correta para restaurar.
