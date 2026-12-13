@@ -52,3 +52,9 @@ No Kali Linux, foi iniciado um servidor SMTP local de depuração (`aiosmtpd`) n
   * **Firewall e filtragem de saída (Egress Filtering):** Bloquear conexões SMTP diretas (portas `25`, `465`, `587` ou portas altas incomuns como `1025`) originadas de estações de trabalho comuns.
   * **Autenticação Multifator (MFA) e Gerenciadores de Senha:** Usar preenchimento automático (que evita a digitação tecla a tecla) e MFA resistente a phishing (chaves FIDO2/Passkeys) para invalidar credenciais mesmo se capturadas.
   * **Conscientização e higiene digital:** Evitar executar scripts, anexos ou binários de fontes não confiáveis.
+
+  ---
+
+## Créditos e Metodologia de Estudo
+
+Este laboratório foi executado, validado e documentado em ambiente local com apoio do **Google Gemini** para revisão de conceitos de criptografia simétrica, captura de eventos de teclado (`pynput`), configuração do servidor SMTP local (`aiosmtpd`) e estruturação da documentação.
