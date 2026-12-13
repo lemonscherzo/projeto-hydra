@@ -1,6 +1,6 @@
 # Projeto Hydra — Simulação Educacional de Ransomware e Keylogger
 
-Laboratório prático desenvolvido em ambiente controlado para compreender o funcionamento interno de dois tipos comuns de malware (**Ransomware** e **Keylogger**) e analisar estratégias de defesa e mitigação, com fins estritamente educacionais.
+Proejto desenvolvido em ambiente controlado para compreender o funcionamento interno de dois tipos comuns de malware (**Ransomware** e **Keylogger**) e analisar estratégias de defesa e mitigação, com fins estritamente educacionais.
 
 > **Aviso Legal:** Todos os testes e scripts deste repositório foram executados exclusivamente em ambiente local isolado (Kali Linux via WSL2 e ambiente de teste Windows) para fins de estudo em cibersegurança.
 
